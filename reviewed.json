@@ -52,15 +52,15 @@
     "title": "Vesuvius Challenge — Find the title of Scroll 1",
     "url": "https://scrollprize.org/prizes#first-title-prize",
     "rules_url": "https://scrollprize.org/prizes#terms-and-conditions",
-    "checked": "2026-12-31",
+    "checked": "2027-01-01",
     "deadline": "2027-06-25T23:59:00-07:00",
-    "cutoff": "June 25 at 11:59 pm Pacific. The prize can close earlier if won.",
-    "award": "$50,000 for the first verified discovery of the title of PHerc. Paris. 4.",
-    "eligibility": "Open competition. The rules specify the first qualifying team. You need no Greek reading skills.",
-    "ai": "Ink detection models are allowed. Keep training and prediction regions separate and validate against known text to rule out invented letters.",
-    "payout": "Experts must reproduce the method and read the title in the scan image. Winners must supply payment details within 30 days of announcement.",
+    "cutoff": "June 25 at 11:59 pm Pacific, or earlier if someone wins. Entries are judged until the prize is won.",
+    "award": "$50,000 to the first team that finds the title of PHerc. Paris. 4 in any of its scans.",
+    "eligibility": "Open competition. The rules specify the first qualifying team. You need no Greek reading skills. The sponsor says the expected title region has shown no detectable ink so far and suggests better methods, higher resolution or a new place.",
+    "ai": "Ink detection models are allowed. The region you show must not overlap any training data. Validate on held-out known text and explain how you ruled out invented letters.",
+    "payout": "You submit a flattened mesh (tifxyz), an image of the title made by program from the scan with a 1 cm scale bar, and a method experts can reproduce. Winners must supply payment details within 30 days of announcement.",
     "first_step": "Inspect known ink in a small public scan region. Test whether your method recovers it before attempting the missing title.",
-    "cost": "$0 to inspect published examples. Processing full scans can require substantial storage and computing power.",
-    "rights": "Keep the discovery private until the official announcement. Winners must release their method under a permissive open-source license."
+    "cost": "$0 to inspect published examples. A single region can be read over the web without downloading a full scan. Processing full scans can require substantial storage and computing power.",
+    "rights": "Keep the discovery private until the official announcement. The scroll's data page also bars publishing readings or interpretations without permission until June 25, 2027. Winners must release their method under a permissive open-source license."
   }
 ]
