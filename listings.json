@@ -1,0 +1,84 @@
+{
+  "DrivenData": {
+    "as_of": "2027-01-01T01:51+00:00",
+    "items": [
+      {
+        "title": "Data to Discovery: Advancing Space Crops & Astronaut Health",
+        "url": "https://www.drivendata.org/competitions/314/data-to-discovery-propose/",
+        "prize": "$380,000 prize pool",
+        "timing": "Feb. 23, 2027, 11:59 p.m. UTC"
+      },
+      {
+        "title": "AI & Social Science Prediction League",
+        "url": "https://www.drivendata.org/competitions/317/ai-social-science-prediction-league/",
+        "prize": "$500,000 prize pool",
+        "timing": "Jan. 28, 2028, 11:59 p.m. UTC"
+      }
+    ]
+  },
+  "Metaculus": {
+    "as_of": "2027-01-01T01:51+00:00",
+    "items": [
+      {
+        "title": "Labor Automation Tournament",
+        "url": "https://www.metaculus.com/tournament/labor-hub/",
+        "prize": "$35,000 prize pool",
+        "timing": "Ends 9 years from now"
+      },
+      {
+        "title": "Flucasting Tournament 2026/27",
+        "url": "https://www.metaculus.com/tournament/flucasting-2026/",
+        "prize": "$5,000 prize pool",
+        "timing": "Ends 5 months from now"
+      },
+      {
+        "title": "Animal Futures Tournament",
+        "url": "https://www.metaculus.com/tournament/33016/",
+        "prize": "$3,400 prize pool",
+        "timing": "Ends 6 months from now"
+      },
+      {
+        "title": "Spring 2027 FutureEval Bot Tournament",
+        "url": "https://www.metaculus.com/tournament/spring-futureeval-2027/",
+        "prize": "$50,000 prize pool",
+        "timing": "Starts 3 weeks from now"
+      },
+      {
+        "title": "U.S. Democracy Threat Index",
+        "url": "https://www.metaculus.com/index/us-democracy-threat/",
+        "prize": "$10,000 prize pool",
+        "timing": "Ends 2 years from now"
+      },
+      {
+        "title": "Fall 2026 FutureEval Bot Tournament",
+        "url": "https://www.metaculus.com/tournament/fall-futureeval-2026/",
+        "prize": "$50,000 prize pool",
+        "timing": "Ends 5 days from now"
+      },
+      {
+        "title": "POTUS Predictions",
+        "url": "https://www.metaculus.com/tournament/POTUS-predictions/",
+        "prize": "$15,000 prize pool",
+        "timing": "Ends 2 years from now"
+      },
+      {
+        "title": "AI Pathways Tournament",
+        "url": "https://www.metaculus.com/tournament/foresight-ai-pathways/",
+        "prize": "$5,000 prize pool",
+        "timing": "Ends 4 years from now"
+      },
+      {
+        "title": "🛰 The Sagan Space Tournament 🛰",
+        "url": "https://www.metaculus.com/tournament/sagan-tournament/",
+        "prize": "$5,000 prize pool",
+        "timing": "Ends 4 years from now"
+      },
+      {
+        "title": "Climate Tipping Points",
+        "url": "https://www.metaculus.com/tournament/climate/",
+        "prize": "$5,000 prize pool",
+        "timing": "Ends 3 hours from now"
+      }
+    ]
+  }
+}
