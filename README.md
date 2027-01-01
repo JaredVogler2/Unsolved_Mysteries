@@ -16,7 +16,7 @@ This repository is public. Keep unpublished discoveries, private files, credenti
 
 ## Refresh
 
-Open [Build shortlist](https://github.com/JaredVogler2/Unsolved_Mysteries/actions/workflows/shortlist.yml) in your phone browser, select **Run workflow** on main, then open the finished run’s **Summary**. If GitHub requests it, enable Actions first. The read-only run tests the code and builds a new report in the summary. The saved repository copy stays unchanged. There is no schedule or automatic submission.
+Open [Build shortlist](https://github.com/JaredVogler2/Unsolved_Mysteries/actions/workflows/shortlist.yml) in your phone browser, select **Run workflow** on main, then open the finished run’s **Summary**. If GitHub requests it, enable Actions first. The read-only run tests the code and builds a new report in the summary. It checks DrivenData and the monthly Vesuvius deadline live. Metaculus returned HTTP 403 on the GitHub runner, so this run labels its saved snapshot. The saved repository copy stays unchanged. There is no schedule or automatic submission.
 
 Alternatively, use this prompt in a coding session connected to this repository.
 
@@ -26,7 +26,7 @@ The report builds with Python 3.11+ on Linux or macOS, system time zone data and
 
 ~~~sh
 python3 radar.py            # Offline build from saved listings
-python3 radar.py --refresh  # Two public directory requests
+python3 radar.py --refresh  # Three public page requests
 python3 -m unittest discover -v
 ~~~
 
@@ -34,6 +34,6 @@ python3 -m unittest discover -v
 
 - [DrivenData](https://www.drivendata.org/competitions/) covers active cash competitions hosted on DrivenData. Externally hosted contests are skipped.
 - [Metaculus](https://www.metaculus.com/tournaments/) covers paid live and upcoming tournament cards. Verify whether entries are still accepted and whether bots are allowed for each tournament.
-- [Reviewed opportunities](reviewed.json) are curated in priority order. The refresh does not verify or rewrite sponsor terms. Review these manually, including Vesuvius. Each cutoff describes a specific milestone. Passing it may leave other rounds available.
+- [Reviewed opportunities](reviewed.json) are curated in priority order. The refresh does not verify or rewrite sponsor terms. Review these manually, including Vesuvius. The monthly Vesuvius cutoff alone is read from the public prize page. Each cutoff describes a specific milestone. Passing it may leave other rounds available.
 
 The builder merges matching links, flags old snapshots and separates past cutoffs. A directory failure or empty result preserves its last saved listings, prints a warning and returns a nonzero exit code. Always check the timestamp on relative dates. To update the repository copy, review the changes to REPORT.md and listings.json before committing.

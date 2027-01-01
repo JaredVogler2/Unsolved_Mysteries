@@ -10,6 +10,10 @@ from test_metaculus import card
 NOW = datetime(2027, 1, 2, tzinfo=timezone.utc)
 
 
+SCROLL = ('<h2 id="progress-prizes">Monthly</h2>'
+          '<p>The next deadline is 11:59pm Pacific, June 30th, 2027!</p>')
+
+
 class RadarTest(unittest.TestCase):
     def test_dates(self):
         self.assertEqual(radar.label("2027-06-25T23:59:00-07:00"), "Jun 26, 2027 · 2:59 AM EDT")
@@ -40,6 +44,8 @@ class RadarTest(unittest.TestCase):
         def download(url):
             if "drivendata" in url:
                 raise TimeoutError("No response")
+            if "scrollprize" in url:
+                return SCROLL
             return card("/tournament/ok/")
         with redirect_stderr(io.StringIO()):
             result, failed = radar.refresh(prior, NOW, download)
@@ -54,3 +60,22 @@ class RadarTest(unittest.TestCase):
         self.assertNotIn("<img>", link)
         with self.assertRaises(ValueError):
             radar.link("broken", "https://example.org/a)bad")
+
+    def test_monthly_only(self):
+        self.assertEqual(radar.source_vesuvius.parse(SCROLL), "2027-06-30T23:59:00-07:00")
+        with self.assertRaises(ValueError):
+            radar.source_vesuvius.parse(SCROLL.replace("progress-prizes", "another-prize"))
+
+    def test_github_snapshot_mode(self):
+        prior = {"Metaculus": {"as_of": NOW.isoformat(), "items": []}}
+        def download(url):
+            self.assertNotIn("metaculus", url)
+            return SCROLL
+        with redirect_stderr(io.StringIO()):
+            data, failed = radar.refresh(prior, NOW, download, saved_metaculus=True)
+        self.assertEqual(failed, ["DrivenData"])
+        self.assertEqual(data["Metaculus"], prior["Metaculus"])
+        reviewed = json.loads((radar.ROOT / "reviewed.json").read_text())
+        self.assertIn("Jul 1, 2027", radar.report(reviewed, data, NOW, failed))
+        later = datetime(2027, 7, 2, tzinfo=timezone.utc)
+        self.assertIn("Last posted cutoff passed", radar.report(reviewed, data, later, failed))

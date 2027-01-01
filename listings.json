@@ -1,6 +1,6 @@
 {
   "DrivenData": {
-    "as_of": "2027-01-01T01:51+00:00",
+    "as_of": "2027-01-01T01:54+00:00",
     "items": [
       {
         "title": "Data to Discovery: Advancing Space Crops & Astronaut Health",
@@ -17,7 +17,7 @@
     ]
   },
   "Metaculus": {
-    "as_of": "2027-01-01T01:51+00:00",
+    "as_of": "2027-01-01T01:54+00:00",
     "items": [
       {
         "title": "Labor Automation Tournament",
@@ -80,5 +80,9 @@
         "timing": "Ends 3 hours from now"
       }
     ]
+  },
+  "Vesuvius": {
+    "as_of": "2027-01-01T01:54+00:00",
+    "cutoff": "2026-12-31T23:59:00-08:00"
   }
 }

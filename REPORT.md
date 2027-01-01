@@ -1,6 +1,6 @@
 # Unsolved Mysteries · Shortlist
 
-Built Dec 31, 2026 · 8:52 PM EST · Eastern time
+Built Dec 31, 2026 · 8:54 PM EST · Eastern time
 
 **4 reviewed** · **10 to check** · **0 past cutoff**
 
@@ -12,9 +12,9 @@ Prize pools can be split among many winners. Budget $0 for the first test. Confi
 
 **$20,000 for the best monthly submission. Additional awards typically range from $250 to $20,000.**
 
-**Check next cutoff** · No verified date
+**Within 7 days** · Jan 1, 2027 · 2:59 AM EST
 
-Monthly judging. The last date found was December 31, 2026 at 11:59 pm Pacific. Check the current round.
+Monthly judging. Page checked Dec 31, 2026 · 8:54 PM EST.
 
 **First test** · Try the browser tutorial. Trace one papyrus layer through three slices and record where it becomes hard to follow.
 
@@ -84,11 +84,11 @@ June 25 at 11:59 pm Pacific. The prize can close earlier if won.
 
 Unreviewed. Check eligibility, AI restrictions, deadlines, rights and payment. Relative times refer to each directory snapshot.
 
-### [DrivenData](https://www.drivendata.org/competitions/) · Dec 31, 2026 · 8:51 PM EST
+### [DrivenData](https://www.drivendata.org/competitions/) · Dec 31, 2026 · 8:54 PM EST
 
 No additional listings in this snapshot.
 
-### [Metaculus](https://www.metaculus.com/tournaments/) · Dec 31, 2026 · 8:51 PM EST
+### [Metaculus](https://www.metaculus.com/tournaments/) · Dec 31, 2026 · 8:54 PM EST
 
 - [Labor Automation Tournament](https://www.metaculus.com/tournament/labor-hub/) — $35,000 prize pool · Ends 9 years from now
 - [Flucasting Tournament 2026/27](https://www.metaculus.com/tournament/flucasting-2026/) — $5,000 prize pool · Ends 5 months from now

@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 
 import source_drivendata
 import source_metaculus
+import source_vesuvius
 
 ROOT = Path(__file__).resolve().parent
 EASTERN = ZoneInfo("America/New_York")
@@ -27,15 +28,20 @@ def fetch(url):
     ).stdout.decode("utf-8")
 
 
-def refresh(previous, now, download=fetch):
+def refresh(previous, now, download=fetch, saved_metaculus=False):
     """Refresh independently so an outage can't erase either last good snapshot."""
     result, failed = {}, []
-    for name, source in SOURCES.items():
+    for name, source in {**SOURCES, "Vesuvius": source_vesuvius}.items():
+        if saved_metaculus and name == "Metaculus":
+            if name in previous:
+                result[name] = previous[name]
+            continue
         try:
             items = source.parse(download(source.URL))
             if not items:
                 raise ValueError("No cash listings found. Check the directory manually.")
-            result[name] = {"as_of": now.isoformat(timespec="minutes"), "items": items}
+            key = "cutoff" if name == "Vesuvius" else "items"
+            result[name] = {"as_of": now.isoformat(timespec="minutes"), key: items}
         except (OSError, ValueError, subprocess.CalledProcessError) as exc:
             print(f"{name}: {exc}", file=sys.stderr)
             failed.append(name)
@@ -86,7 +92,7 @@ def group_leads(reviewed, listings, now):
         dest = passed if deadline_status(item, now) == "Cutoff passed" else active
         dest.append(item)
     for source, snapshot in listings.items():
-        for item in snapshot["items"]:
+        for item in snapshot.get("items", []):
             url = item["url"].rstrip("/")
             if url in known:
                 continue
@@ -97,7 +103,7 @@ def group_leads(reviewed, listings, now):
     return active, passed, new
 
 
-def report(reviewed, listings, now, failed):
+def report(reviewed, listings, now, failed, saved_metaculus=False):
     active, passed, new = group_leads(reviewed, listings, now)
     out = ["# Unsolved Mysteries · Shortlist", "",
            f"Built {label(now.isoformat())} · Eastern time", "",
@@ -107,8 +113,17 @@ def report(reviewed, listings, now, failed):
     if failed:
         out += ["> **Refresh incomplete** — " + ", ".join(failed)
                 + ". Check the snapshot dates below. Earlier listings may have closed.", ""]
+    if saved_metaculus:
+        out += ["**Metaculus** · Saved snapshot only. GitHub runners could not access this directory.", ""]
     out += ["## Reviewed opportunities", ""]
     for i, item in enumerate(active, 1):
+        if item["id"] == "vesuvius-progress" and "Vesuvius" in listings:
+            snap = listings["Vesuvius"]
+            current = eastern(snap["cutoff"]) > now
+            note = f"Monthly judging. Page checked {label(snap['as_of'])}."
+            if not current:
+                note += f" Last posted cutoff passed ({label(snap['cutoff'])}). Check the next round."
+            item = dict(item, deadline=snap["cutoff"] if current else None, cutoff=note)
         due = label(item["deadline"]) if item["deadline"] else "No verified date"
         status = deadline_status(item, now)
         if (now.astimezone(EASTERN).date() - datetime.fromisoformat(item["checked"]).date()).days > 30:
@@ -147,7 +162,9 @@ def report(reviewed, listings, now, failed):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--refresh", action="store_true", help="Fetch both public prize directories")
+    cli.add_argument("--refresh", action="store_true", help="Fetch public prize directories and the monthly scroll cutoff")
+    cli.add_argument("--saved-metaculus", action="store_true",
+                     help="Use the saved Metaculus listing on GitHub runners")
     args = cli.parse_args()
     now = datetime.now(timezone.utc)
     reviewed = json.loads((ROOT / "reviewed.json").read_text())
@@ -155,8 +172,8 @@ def main():
     listings = json.loads(cache.read_text()) if cache.exists() else {}
     failed = []
     if args.refresh:
-        listings, failed = refresh(listings, now)
-    md = report(reviewed, listings, now, failed)
+        listings, failed = refresh(listings, now, saved_metaculus=args.saved_metaculus)
+    md = report(reviewed, listings, now, failed, args.saved_metaculus)
     if args.refresh:
         cache.write_text(json.dumps(listings, indent=2, ensure_ascii=False) + "\n")
     (ROOT / "REPORT.md").write_text(md)
