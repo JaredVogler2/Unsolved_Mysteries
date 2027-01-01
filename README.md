@@ -16,7 +16,9 @@ This repository is public. Keep unpublished discoveries, private files, credenti
 
 ## Refresh
 
-Use this prompt in a coding session connected to this repository.
+Open [Build shortlist](https://github.com/JaredVogler2/Unsolved_Mysteries/actions/workflows/shortlist.yml) in your phone browser, select **Run workflow** on main, then open the finished run’s **Summary**. If GitHub requests it, enable Actions first. The read-only run tests the code and builds a new report in the summary. The saved repository copy stays unchanged. There is no schedule or automatic submission.
+
+Alternatively, use this prompt in a coding session connected to this repository.
 
 > Run python3 -m unittest discover -v and then python3 radar.py --refresh. Show the changed listings, any failed sources and three leads worth checking for solo entrants in the US. Link to official terms for any claim about AI use or payout. No paid calls, signups or submissions.
 

@@ -1,0 +1,27 @@
+name: Build shortlist
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Test directory parsers and report
+        run: python3 -m unittest discover -v
+      - name: Build current report
+        run: |
+          status=0
+          mv REPORT.md previous.md
+          python3 radar.py --refresh || status=$?
+          if [ -s REPORT.md ]; then
+            cat REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$status"
