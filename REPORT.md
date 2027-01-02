@@ -1,6 +1,6 @@
 # Unsolved Mysteries · Shortlist
 
-Built Dec 31, 2026 · 8:54 PM EST · Eastern time
+Built Jan 1, 2027 · 5:10 PM EST · Eastern time
 
 **4 reviewed** · **10 to check** · **0 past cutoff**
 
@@ -12,9 +12,9 @@ Prize pools can be split among many winners. Budget $0 for the first test. Confi
 
 **$20,000 for the best monthly submission. Additional awards typically range from $250 to $20,000.**
 
-**Within 7 days** · Jan 1, 2027 · 2:59 AM EST
+**Check next cutoff** · No verified date
 
-Monthly judging. Page checked Dec 31, 2026 · 8:54 PM EST.
+Monthly judging. Page checked Dec 31, 2026 · 8:54 PM EST. Last posted cutoff passed (Jan 1, 2027 · 2:59 AM EST). Check the next round.
 
 **First test** · Try the browser tutorial. Trace one papyrus layer through three slices and record where it becomes hard to follow.
 
@@ -64,21 +64,21 @@ First forecast lock for overall prizes. Registration is open. Submissions start 
 
 ### 4. [Vesuvius Challenge — Find the title of Scroll 1](https://scrollprize.org/prizes#first-title-prize)
 
-**$50,000 for the first verified discovery of the title of PHerc. Paris. 4.**
+**$50,000 to the first team that finds the title of PHerc. Paris. 4 in any of its scans.**
 
 **Upcoming cutoff** · Jun 26, 2027 · 2:59 AM EDT
 
-June 25 at 11:59 pm Pacific. The prize can close earlier if won.
+June 25 at 11:59 pm Pacific, or earlier if someone wins. Entries are judged until the prize is won.
 
 **First test** · Inspect known ink in a small public scan region. Test whether your method recovers it before attempting the missing title.
 
-- **Cost** · $0 to inspect published examples. Processing full scans can require substantial storage and computing power.
-- **Eligibility** · Open competition. The rules specify the first qualifying team. You need no Greek reading skills.
-- **AI use** · Ink detection models are allowed. Keep training and prediction regions separate and validate against known text to rule out invented letters.
-- **Sharing** · Keep the discovery private until the official announcement. Winners must release their method under a permissive open-source license.
-- **Payment** · Experts must reproduce the method and read the title in the scan image. Winners must supply payment details within 30 days of announcement.
+- **Cost** · $0 to inspect published examples. A single region can be read over the web without downloading a full scan. Processing full scans can require substantial storage and computing power.
+- **Eligibility** · Open competition. The rules specify the first qualifying team. You need no Greek reading skills. The sponsor says the expected title region has shown no detectable ink so far and suggests better methods, higher resolution or a new place.
+- **AI use** · Ink detection models are allowed. The region you show must not overlap any training data. Validate on held-out known text and explain how you ruled out invented letters.
+- **Sharing** · Keep the discovery private until the official announcement. The scroll's data page also bars publishing readings or interpretations without permission until June 25, 2027. Winners must release their method under a permissive open-source license.
+- **Payment** · You submit a flattened mesh (tifxyz), an image of the title made by program from the scan with a 1 cm scale bar, and a method experts can reproduce. Winners must supply payment details within 30 days of announcement.
 
-[Official rules](https://scrollprize.org/prizes#terms-and-conditions) · Reviewed 2026-12-31
+[Official rules](https://scrollprize.org/prizes#terms-and-conditions) · Reviewed 2027-01-01
 
 ## Directory leads
 
